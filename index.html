@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Documentation</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script>
+        $("document").ready(function () {
+            var clickCounter = 0;
+            $("#click").on("click", function () {
+                var emojis = ["🟢", "🔴", "🟡"];
+                var emojiIndex = clickCounter % emojis.length;
+                $(".click").append(emojis[emojiIndex]);
+                clickCounter++;
+            });
+
+            var currentHidden = 1;
+            $("#hide").on("click", function () {
+                $(".hide" + currentHidden).hide();
+                currentHidden++;
+                if (currentHidden > 3) {
+                    currentHidden = 1;
+                }
+            });
+
+            var currentShow = 1;
+            $("#show").on("click", function () {
+                $(".show" + currentShow).show();
+                currentShow++;
+                if (currentShow > 3) {
+                    currentShow = 1;
+                }
+            });
+
+            $("#toggle").on("click", function () {
+                $(".toggleA, .toggleB").toggle();
+            })
+
+            $("#slideDown").on("click", function () {
+                $(".slideDown").slideDown(2000)
+            })
+
+            $("#slideUp").on("click", function () {
+                $(".slideUp").slideUp(2000)
+            })
+
+            $("#slideToggle").on("click", function () {
+                $(".slideToggle").slideToggle(1000)
+            })
+
+            $("#fadeIn").on("click", function () {
+                $(".fadeIn").fadeIn(1000)
+            })
+
+            $("#fadeOut").on("click", function () {
+                $(".fadeOut").fadeOut(1000)
+            })
+
+            $("#addClass").on("click", function () {
+                $(".addClass").addClass("addMargin")
+                $(".addClassSpan").text("<p class=\"addClass addMargin\"></p>")
+            })
+
+            $("#before").on("click", function () {
+                $(".before").before("<p class=\"circle\">💘<p>")
+            })
+
+            $("#after").on("click", function () {
+                $(".after").after("<p class=\"circle\">🤮<p>")
+            })
+
+            $("#append").on("click", function () {
+                $(".append").append("Happy 😂")
+            })
+
+            $("#html").on("click", function () {
+                $(".greet").html("<span class='htmlColor'>Nice to meet you <b>Master</b></span>");
+            })
+
+            $("#attr").on("click", function () {
+                $(".attribute").attr("placeholder", "Address")
+                let attribute = "<input type=\"text\" placeholder=\"Address\">"
+                $(".attribute-text").text("<p>" + attribute + "</p>")
+            })
+
+            $("#val").on("keyup", function () {
+                var value = $(this).val();
+                $(".hackerHero").text("Output 👉👉 " + value);
+            }).trigger("keyup");
+
+            $("#text").on("click", function () {
+                $(".text").text("I am young 👶")
+                $(".text-code").text("<p class=\"text\">I am young 👶</p>")
+
+            })
+
+        })
+    </script>
+
+</head>
+
+<body>
+    <img class="logo" src="https://res.cloudinary.com/ddjpvtdyk/image/upload/v1760595153/logo-jquery_dqqfls.png"
+        alt="logo-jquery">
+
+    <div class="grandparent-container">
+        <h1>My Mini Documentation</h1>
+        <nav>
+            <ul>
+                <li><a href="https://api.jquery.com/click/#on-">.click()</a></li>
+                <li><a href="https://api.jquery.com/hide/#hide">.hide()</a></li>
+                <li><a href="https://api.jquery.com/toggle/#toggle-duration-complete">.show()</a></li>
+                <li><a href="https://api.jquery.com/toggle/#toggle-duration-complete">.toggle()</a></li>
+                <li><a href="https://api.jquery.com/slideDown/#slideDown-duration-complete">.slideDown()</a></li>
+                <li><a href="https://api.jquery.com/slideUp/#slideUp-duration-complete">.slideUp()</a></li>
+                <li><a href="https://api.jquery.com/slideToggle/#slideToggle-duration-complete">.slideToggle()</a></li>
+                <li><a href="https://api.jquery.com/fadeIn/#entry-examples">.fadeIn()</a></li>
+                <li><a href="https://api.jquery.com/fadeOut/#fadeOut-duration-complete">.fadeOut()</a></li>
+                <li><a href="https://api.jquery.com/addClass/#addClass-className">.addClass()</a></li>
+                <li><a href="https://api.jquery.com/before/#before-content-content">.before()</a></li>
+                <li><a href="https://api.jquery.com/after/#after-content-content">.after()</a></li>
+                <li><a href="https://api.jquery.com/append/#append-content-content">.append()</a></li>
+                <li><a href="https://api.jquery.com/html/#html">.html()</a></li>
+                <li><a href="https://api.jquery.com/attr/#attr-attributeName">.attr()</a></li>
+                <li><a href="https://api.jquery.com/val/#val">.val()</a></li>
+                <li><a href="https://api.jquery.com/text/#text">.text()</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <dl>
+                <article>
+                    <dt>Click</dt>
+                    <div class="button">
+                        <button id="click">.click()</button>
+                    </div>
+                    <div class="dd">
+                        <dd>Bind an event handler to the "click" event, or trigger that event on an element. Example:
+                            Appends alternating colors creating a looped sequence. </dd>
+                    </div>
+                    <div class="demo-area click"></div>
+                </article>
+
+                <article>
+                    <dt>Hide</dt>
+                    <div class="button">
+                        <button id="hide">.hide()</button>
+                    </div>
+                    <div class="dd">
+                        <dd>Hide the matched elements. Example: Hiding this emojis one by one as you continue clicking.
+                        </dd>
+                    </div>
+                    <div class="demo-area">
+                        <p>
+                            <span class="hide3">🫣</span>
+                            <span class="hide2">😶‍🌫️</span>
+                            <span class="hide1">🫥</span>
+                        </p>
+                    </div>
+                </article>
+
+                <article>
+                    <dt>Show</dt>
+                    <div class="button">
+                        <button id="show">.show()</button>
+                    </div>
+                    <div class="dd">
+                        <dd>Display the matched elements. Example: Showing emoji one by one as you click.</dd>
+                    </div>
+                    <div class="demo-area ">
+                        <p>
+                            <span class="show1">😃</span>
+                            <span class="show2">😎</span>
+                            <span class="show3">😋</span>
+                        </p>
+                    </div>
+                </article>
+
+                <article>
+                    <dt>Toggle</dt>
+                    <div class="button">
+                        <button id="toggle">.toggle()</button>
+                    </div>
+                    <div class="dd">
+                        <dd>Display or hide the matched elements. Example: Square toggles from green to red
+                            simultaneously.</dd>
+                    </div>
+                    <div class="demo-area">
+                        <span class="toggleA">🟩 🟩 🟩</span>
+                        <span class="toggleB">🟥 🟥 🟥</span>
+                    </div>
+                </article>
+
+                <article>
+                    <dt>Slide Down</dt>
+                    <div class="button">
+                        <button id="slideDown">.slideDown()</button>
+                    </div>
+                    <div class="dd">
+                        <dd>Display the matched elements with a sliding motion. Example: The image will show slide down.
+                        </dd>
+                    </div>
+                    <div class="demo-area">
+                        <span class="slideDown">🛝 🎚️ 🛼</span>
+                    </div>
+                </article>
+
+                <article>
+                    <dt>Slide Up</dt>
+                    <div id="slideUp" class="button">
+                        <button>.slideUp()</button>
+                    </div>
+                    <div class="dd">
+                        <dd>Hide the matched elements with a sliding motion. Example: The image will display none slide
+                            up.</dd>
+                    </div>
+                    <div class="demo-area">
+                        <span class="slideUp">💹 🎢 🦀</span>
+                    </div>
+                </article>
+
+                <article>
+                    <dt>Slide Toggle</dt>
+                    <div class="button">
+                        <button id="slideToggle">.slideToggle()</button>
+                    </div>
+                    <div class="dd">
+                        <dd>Display or hide the matched elements with a sliding motion. Example: The image will slide up
+                            and down when button was clicked.</dd>
+                    </div>
+                    <div class="demo-area">
+                        <span class="slideToggle">🥶 👽 🤡</span>
+                    </div>
+                </article>
+
+                <article>
+                    <dt>Fade In</dt>
+                    <div class="button">
+                        <button id="fadeIn">.fadeIn()</button>
+                    </div>
+                    <div class="dd">
+                        <dd>Display the matched elements by fading them to opaque. Example: This image will show fade
+                            in.</dd>
+                    </div>
+                    <div class="demo-area">
+                        <span class="fadeIn">👻 👺 💀</span>
+                    </div>
+                </article>
+
+                <article>
+                    <dt>Fade Out</dt>
+                    <div class="button">
+                        <button id="fadeOut">.fadeOut()</button>
+                    </div>
+                    <div class="dd">
+                        <dd>Hide the matched elements by fading them to transparent. Example: The image will fade out
+                            and display none.</dd>
+                    </div>
+                    <div class="demo-area">
+                        <span class="fadeOut">🐸 🦊 🐷</span>
+                    </div>
+                </article>
+
+                <article>
+                    <dt>Add Class</dt>
+                    <div class="button">
+                        <button id="addClass">.addClass()</button>
+                    </div>
+                    <div class="dd">
+                        <dd>Adds the specified class(es) to each element in the set of matched elements. Example: We
+                            will add class ".addMargin" equivalent to 'margin-left:8.5rem' as we click the button.</dd>
+                    </div>
+                    <div class="demo-area">
+                        <span class="addClassSpan">&lt;p class="addClass"&gt;&lt;/p&gt;</span>
+                        <span class="addClass">🤶 🎅 🧑‍🎄</span>
+                    </div>
+                </article>
+
+                <article>
+                    <dt>Before</dt>
+                    <div class="button">
+                        <button id="before">.before()</button>
+                    </div>
+                    <div class="dd">
+                        <dd>Insert content, specified by the parameter, before each element in the set of matched
+                            elements. Example: We will insert in-loved heart before it broken heart.
+                        </dd>
+                    </div>
+                    <div class="demo-area">
+                        <span class="before">💔</span>
+                    </div>
+                </article>
+
+                <article>
+                    <dt>After</dt>
+                    <div class="button">
+                        <button id="after">.after()</button>
+                    </div>
+                    <div class="dd">
+                        <dd>Insert content, specified by the parameter, after each element in the set of matched
+                            elements. Example: The image will insert after.
+                        </dd>
+                    </div>
+                    <div class="demo-area">
+                        <span class="after">🤢</span>
+                    </div>
+                </article>
+
+                <article>
+                    <dt>Append</dt>
+                    <div class="button">
+                        <button id="append">.append()</button>
+                    </div>
+                    <div class="dd">
+                        <dd>Insert content, specified by the parameter, to the end of each element in the set of matched
+                            elements. Exampe: The word "happy" and emoji will append to "I am very:".</dd>
+                    </div>
+                    <div class="demo-area">
+                        <span class="append">I am very:&nbsp;</span>
+                    </div>
+                </article>
+
+                <article>
+                    <dt>Html</dt>
+                    <div class="button">
+                        <button id="html">.html()</button>
+                    </div>
+                    <div class="dd">
+                        <dd>
+                            Get the HTML contents of the first element in the set of matched elements. Example: Add some
+                            html to each div with class "greet". <br>
+                            <xmp>
+                                Originally, it was :
+                                <div class="greet"></div>;
+
+                                Now using this,
+                                $(".greet").html("<span class='htmlColor'>
+                                    Nice to meet you <b>Master</b>
+                                </span>");
+                            </xmp>
+                        </dd>
+                    </div>
+                    <div class="demo-area">
+                        <span class="greetHtml">Hi 🙋‍♂️</span>
+                        <div class="greet-container">
+                            <div class="greet"></div>
+                        </div>
+                    </div>
+                </article>
+
+                <article>
+                    <dt>Attr</dt>
+                    <div class="button">
+                        <button id="attr">.attr()</button>
+                    </div>
+                    <div class="dd">
+                        <dd>Get the value of an attribute for the first element in the set of matched elements. Example:
+                            The placeholder attribute of the input will change to "Address".</dd>
+                    </div>
+                    <div class="demo-area">
+
+                        <input class="attribute" type="text" placeholder="Email Address">
+                        <div class="attribute-text">&lt;p&gt;&lt;input
+                            type=&quot;text&quot; placeholder=&quot;Email Address&quot;&gt;&lt;/p&gt;
+                        </div>
+                    </div>
+                </article>
+
+                <article>
+                    <dt>Val</dt>
+                    <div class="button">
+                        <button>.val()</button>
+                    </div>
+                    <div class="dd">
+                        <dd>Get the current value of the first element in the set of matched elements. Example: The
+                            value of input will show to the output area, try to type value on input.</dd>
+                    </div>
+                    <div class="demo-area">
+                        <input id="val" type="text" value="HackerHero">
+                        <p class="hackerHero"></p>
+                    </div>
+                </article>
+
+                <article>
+                    <dt>Text</dt>
+                    <div class="button">
+                        <button id="text">.text()</button>
+                    </div>
+                    <div class="dd">
+                        <dd>Get the combined text contents of each element in the set of matched elements, including
+                            their
+                            descendants. Example: The text will change to "I am young" plus emoji.</dd>
+                    </div>
+                    <div class="demo-area">
+                        <p class="text-code">&lt;p class="text"&gt;I am Old 👴&lt;/p&gt;
+                        </p>
+                        <p class="text">I am Old 👴</p>
+                    </div>
+                </article>
+            </dl>
+        </main>
+    </div>
+
+
+</body>
+
+</html>
